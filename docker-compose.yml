@@ -1,0 +1,45 @@
+services:
+  nats:
+    image: nats:2.10
+    command: ["-js"]
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+
+  mcp-filesystem:
+    build: ./mcp-filesystem
+    environment:
+      - WORKSPACE_ROOT=/data/workspace
+    volumes:
+      - ./workspace:/data/workspace
+    ports:
+      - "8085:8085"
+
+  planner-agent:
+    build: ./planner-agent
+    environment:
+      - NATS_URL=nats://nats:4222
+
+  backlog-agent:
+    build: ./backlog-agent
+    environment:
+      - NATS_URL=nats://nats:4222
+
+  reviewer-agent:
+    build: ./reviewer-agent
+    environment:
+      - NATS_URL=nats://nats:4222
+
+  orchestrator-api:
+    build: ./orchestrator-api
+    environment:
+      - NATS_URL=nats://nats:4222
+      - MCP_FS_URL=http://mcp-filesystem:8085
+    ports:
+      - "8080:8080"
+    depends_on:
+      - nats
+      - mcp-filesystem
+      - planner-agent
+      - backlog-agent
+      - reviewer-agent

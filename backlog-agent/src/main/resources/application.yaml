@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: backlog-agent
+
+server:
+  port: 0
+app:
+  natsUrl: ${NATS_URL:nats://localhost:4222}

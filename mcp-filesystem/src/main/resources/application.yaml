@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: mcp-filesystem
+
+server:
+  port: 8085
+app:
+  workspaceRoot: ${WORKSPACE_ROOT:./workspace}

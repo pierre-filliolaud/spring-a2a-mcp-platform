@@ -1,0 +1,10 @@
+rootProject.name = "spring-a2a-mcp-platform"
+
+include(
+  "a2a-contracts",
+  "orchestrator-api",
+  "planner-agent",
+  "backlog-agent",
+  "reviewer-agent",
+  "mcp-filesystem"
+)
