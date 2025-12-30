@@ -65,7 +65,7 @@ public class BacklogAgentApplication {
                         "backlog.md",
                         true,
                         template(),
-                        List.of(new BacklogOps.AppendMarkdown(markdown))
+                        List.of(markdown)
                 );
 
                 Envelope resp = new Envelope(

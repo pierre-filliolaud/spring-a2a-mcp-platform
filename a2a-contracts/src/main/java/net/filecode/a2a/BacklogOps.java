@@ -6,9 +6,6 @@ public record BacklogOps(
         String filePath,            // e.g. "backlog.md"
         boolean ensureExists,
         String initialTemplate,
-        List<Operation> operations
+        List<String> appendMarkdown
 ) {
-    public sealed interface Operation permits AppendMarkdown {}
-
-    public record AppendMarkdown(String markdown) implements Operation {}
 }

@@ -58,13 +58,11 @@ public class AskController {
             trace.add(Map.of("service","mcp-filesystem","type","WRITE","summary","created "+path));
         }
 
-        for (BacklogOps.Operation op : ops.operations()) {
-            if (op instanceof BacklogOps.AppendMarkdown a) {
-                mcp.post().uri("/files/{p}/append", path)
-                        .contentType(MediaType.TEXT_PLAIN)
-                        .body(a.markdown())
-                        .retrieve().body(Map.class);
-            }
+        for (String md : ops.appendMarkdown()) {
+            mcp.post().uri("/files/{p}/append", path)
+                    .contentType(MediaType.TEXT_PLAIN)
+                    .body(md)
+                    .retrieve().body(Map.class);
         }
         trace.add(Map.of("service","mcp-filesystem","type","APPEND","summary","updated "+path));
 
